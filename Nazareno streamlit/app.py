@@ -197,7 +197,6 @@ with profile_col:
         width=300
     )
 
-
 with details_col:
 
     st.markdown(
