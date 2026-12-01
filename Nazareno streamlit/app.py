@@ -160,10 +160,11 @@ st.markdown(
     unsafe_allow_html=True
 )
 
-
 # ==========================================
 # MAIN PROFILE SECTION
 # ==========================================
+
+import os
 
 profile_col, details_col = st.columns(
     [1, 2],
@@ -172,11 +173,19 @@ profile_col, details_col = st.columns(
 
 with profile_col:
 
-    st.image(
-        "profile.jpg",
-        caption="Niña Grace Nazareno",
-        width="stretch"
+    image_path = os.path.join(
+        os.path.dirname(os.path.abspath(__file__)),
+        "profile.jpg"
     )
+
+    if os.path.exists(image_path):
+        st.image(
+            image_path,
+            caption="Niña Grace Nazareno",
+            width=300
+        )
+    else:
+        st.error("Profile picture not found. Please check your image filename.")
 
 
 with details_col:
@@ -203,7 +212,7 @@ and continuously improving myself. Outside my academic
 life, I enjoy playing chess, which helps me develop
 strategic thinking, patience, and problem-solving skills.
 """)
-
+    
 # ==========================================
 # PERSONAL INFORMATION
 # ==========================================
