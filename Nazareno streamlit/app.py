@@ -171,6 +171,23 @@ st.markdown(
     unsafe_allow_html=True
 )
 
+
+# ==========================================
+# PROFILE PICTURE UPLOADER
+# ==========================================
+
+st.markdown(
+    '<div class="section-title">MY PROFILE PICTURE</div>',
+    unsafe_allow_html=True
+)
+
+uploaded_image = st.file_uploader(
+    "Upload or change your profile picture",
+    type=["jpg", "jpeg", "png"],
+    help="Select a JPG or PNG image from your device."
+)
+
+
 # ==========================================
 # MAIN PROFILE SECTION
 # ==========================================
@@ -182,11 +199,31 @@ profile_col, details_col = st.columns(
 
 with profile_col:
 
-    st.image(
-    "profile.jpg",
-    caption="Niña Grace Nazareno",
-    width="stretch"
-)
+    if uploaded_image is not None:
+        st.image(
+            uploaded_image,
+            caption="Niña Grace Nazareno",
+            width="stretch"
+        )
+
+    else:
+        st.markdown("""
+<div style="
+    height: 300px;
+    background-color: #1b1b1b;
+    border: 2px dashed #f2a1c2;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #f2a1c2;
+    font-size: 15px;
+">
+    UPLOAD YOUR PROFILE PICTURE
+</div>
+""", unsafe_allow_html=True)
+
 
 with details_col:
 
@@ -340,3 +377,4 @@ st.markdown("""
     Designed with Streamlit
 </div>
 """, unsafe_allow_html=True)
+this is my code, and i want to to make my picture on my streamlit intangible.
