@@ -113,17 +113,6 @@ p {
     padding: 20px 0;
 }
 
-[data-testid="stFileUploader"] {
-    background-color: #1b1b1b;
-    border: 1px solid #61364d;
-    border-radius: 12px;
-    padding: 15px;
-}
-
-[data-testid="stFileUploader"] label {
-    color: #f2a1c2 !important;
-}
-
 [data-testid="stImage"] img {
     border: 3px solid #f2a1c2;
     border-radius: 15px;
@@ -173,22 +162,6 @@ st.markdown(
 
 
 # ==========================================
-# PROFILE PICTURE UPLOADER
-# ==========================================
-
-st.markdown(
-    '<div class="section-title">MY PROFILE PICTURE</div>',
-    unsafe_allow_html=True
-)
-
-uploaded_image = st.file_uploader(
-    "Upload or change your profile picture",
-    type=["jpg", "jpeg", "png"],
-    help="Select a JPG or PNG image from your device."
-)
-
-
-# ==========================================
 # MAIN PROFILE SECTION
 # ==========================================
 
@@ -199,30 +172,11 @@ profile_col, details_col = st.columns(
 
 with profile_col:
 
-    if uploaded_image is not None:
-        st.image(
-            uploaded_image,
-            caption="Niña Grace Nazareno",
-            width="stretch"
-        )
-
-    else:
-        st.markdown("""
-<div style="
-    height: 300px;
-    background-color: #1b1b1b;
-    border: 2px dashed #f2a1c2;
-    border-radius: 15px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    color: #f2a1c2;
-    font-size: 15px;
-">
-    UPLOAD YOUR PROFILE PICTURE
-</div>
-""", unsafe_allow_html=True)
+    st.image(
+        "profile.jpg",
+        caption="Niña Grace Nazareno",
+        width="stretch"
+    )
 
 
 with details_col:
@@ -249,7 +203,6 @@ and continuously improving myself. Outside my academic
 life, I enjoy playing chess, which helps me develop
 strategic thinking, patience, and problem-solving skills.
 """)
-
 
 # ==========================================
 # PERSONAL INFORMATION
