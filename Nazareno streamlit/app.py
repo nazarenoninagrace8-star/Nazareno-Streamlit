@@ -377,4 +377,3 @@ st.markdown("""
     Designed with Streamlit
 </div>
 """, unsafe_allow_html=True)
-this is my code, and i want to to make my picture on my streamlit intangible.
